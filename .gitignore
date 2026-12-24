@@ -1,0 +1,9 @@
+# Ignore compiled object files
+*.o
+
+# Ignore generated executables
+task1
+task1_2
+task2
+task2_array
+task2_range
