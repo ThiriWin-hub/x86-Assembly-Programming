@@ -1,4 +1,3 @@
-
 const terminal = document.getElementById("terminal");
 const statusLabel = document.getElementById("status");
 
@@ -54,12 +53,54 @@ function appendOutput(text) {
     });
 }
 
+function displayWelcomeMessage() {
+
+    // Preserve the original Linux boot messages
+    // in the browser console for debugging.
+    console.info("Linux boot log:\n" + bootOutput);
+
+    // Find the beginning of the real welcome message.
+    const welcomeMatch = bootOutput.match(
+        /^=+\n[ \t]*x86 Assembly Programming/m
+    );
+
+    let welcomeOutput;
+
+    if (welcomeMatch) {
+        welcomeOutput = bootOutput.slice(welcomeMatch.index);
+    } else {
+        // Preserve the original output if the banner
+        // cannot be located.
+        welcomeOutput = bootOutput;
+    }
+
+    // Hide the non-essential shell warning.
+    welcomeOutput = welcomeOutput.replace(
+        /^\/bin\/sh: can't access tty; job control turned off[ \t]*\n/gm,
+        ""
+    );
+
+    // Replace the temporary loading message.
+    pendingOutput = "";
+    terminal.value = welcomeOutput;
+
+    terminal.scrollTop = terminal.scrollHeight;
+
+    setStatus("Ready");
+    setInputEnabled(true);
+    commandInput.focus();
+
+    bootOutput = "";
+}
+
 function startEmulator() {
+
     if (emulator) {
         return;
     }
 
     terminal.value = "";
+    pendingOutput = "";
     bootOutput = "";
 
     setInputEnabled(false);
@@ -71,10 +112,13 @@ function startEmulator() {
     appendOutput("Please wait while Linux starts.\n\n");
 
     try {
+
         const EmulatorClass = window.V86 || window.V86Starter;
 
         if (!EmulatorClass) {
-            throw new Error("v86 library could not be loaded.");
+            throw new Error(
+                "v86 library could not be loaded."
+            );
         }
 
         emulator = new EmulatorClass({
@@ -113,31 +157,48 @@ function startEmulator() {
 
         });
 
-        emulator.add_listener("serial0-output-byte", (byte) => {
+        emulator.add_listener(
+            "serial0-output-byte",
+            (byte) => {
 
-            const character = String.fromCharCode(byte);
+                const character = String.fromCharCode(byte);
 
-            if (character === "\r") {
-                return;
+                if (character === "\r") {
+                    return;
+                }
+
+                // Collect Linux boot messages without
+                // displaying them in the terminal.
+                if (!isReady) {
+
+                    bootOutput += character;
+
+                    // Wait until the actual Linux shell
+                    // is ready to accept commands.
+                    if (bootOutput.includes("assembly:~$")) {
+                        displayWelcomeMessage();
+                    }
+
+                    return;
+                }
+
+                // Display all normal program output
+                // after Linux has started.
+                appendOutput(character);
             }
-
-            appendOutput(character);
-
-            bootOutput += character;
-            bootOutput = bootOutput.slice(-200);
-
-            if (!isReady && bootOutput.includes("assembly:~$")) {
-                setStatus("Ready");
-                setInputEnabled(true);
-                commandInput.focus();
-            }
-        });
+        );
 
     } catch (error) {
 
-        appendOutput("\nError: " + error.message + "\n");
+        console.error(error);
+
+        appendOutput(
+            "\nError: " + error.message + "\n"
+        );
 
         setStatus("Error");
+        setInputEnabled(false);
+
         startButton.disabled = false;
         emulator = null;
     }
@@ -155,27 +216,36 @@ function sendCommand(command) {
     commandInput.focus();
 }
 
-startButton.addEventListener("click", startEmulator);
+startButton.addEventListener(
+    "click",
+    startEmulator
+);
 
 restartButton.addEventListener("click", () => {
     window.location.reload();
 });
 
 clearButton.addEventListener("click", () => {
+
     terminal.value = "";
     pendingOutput = "";
+
 });
 
 commandForm.addEventListener("submit", (event) => {
+
     event.preventDefault();
 
     sendCommand(commandInput.value);
+
 });
 
 programButtons.forEach((button) => {
 
     button.addEventListener("click", () => {
+
         sendCommand(button.dataset.command);
+
     });
 
 });
