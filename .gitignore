@@ -1,9 +1,30 @@
-# Ignore compiled object files
+# Compiled object files
 *.o
 
-# Ignore generated executables
-task1
-task1_2
-task2
-task2_array
-task2_range
+# Generated native executables
+/task1
+/task1_2
+/task2
+/task2_array
+/task2_range
+
+# Intermediate Linux build files
+/web/linux/programs/
+/web/linux/rootfs/
+/web/linux/busybox-i686
+
+# Local deployment configuration
+.vercel/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary and log files
+*.tmp
+*.log

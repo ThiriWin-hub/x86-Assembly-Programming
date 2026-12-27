@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>x86 Assembly Programming | Thiri Win</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="project-header">
+            <span class="eyebrow">OPERATING SYSTEMS PROJECT</span>
+
+            <h1>x86 Assembly Programming</h1>
+
+            <p>
+                An interactive assembly programming environment
+                developed by Thiri Win.
+            </p>
+
+            <p class="subtitle">
+                UWE Bristol · Computer Science
+            </p>
+        </header>
+
+        <section class="workspace">
+
+            <aside class="program-panel">
+
+                <h2>Available Programs</h2>
+
+                <button class="program-button" data-command="task1">
+                    <strong>Task 1</strong>
+                    <span>Basic arithmetic</span>
+                </button>
+
+                <button class="program-button" data-command="task1_2">
+                    <strong>Task 1.2</strong>
+                    <span>Addition of two integers</span>
+                </button>
+
+                <button class="program-button" data-command="task2">
+                    <strong>Task 2</strong>
+                    <span>Repeated welcome message</span>
+                </button>
+
+                <button class="program-button" data-command="task2_array">
+                    <strong>Array Summation</strong>
+                    <span>Calculate the sum of an array</span>
+                </button>
+
+                <button class="program-button" data-command="task2_range">
+                    <strong>Range Summation</strong>
+                    <span>Calculate the sum of a range</span>
+                </button>
+
+            </aside>
+
+            <section class="terminal-panel">
+
+                <div class="terminal-header">
+                    <h2>Assembly Terminal</h2>
+                    <span id="status">Not started</span>
+                </div>
+
+                <div class="terminal-controls">
+                    <button id="start-button">Start Emulator</button>
+                    <button id="restart-button">Restart</button>
+                    <button id="clear-button">Clear</button>
+                </div>
+
+                <textarea
+                    id="terminal"
+                    aria-label="Assembly terminal"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    readonly
+                ></textarea>
+
+                <form id="command-form">
+                    <input
+                        id="command-input"
+                        type="text"
+                        placeholder="Enter a command or program input..."
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-label="Terminal command"
+                        disabled
+                    >
+
+                    <button id="send-button" type="submit" disabled>
+                        Send
+                    </button>
+                </form>
+
+                <p class="terminal-hint">
+                    Start the emulator and wait for the assembly prompt
+                    before selecting a program.
+                </p>
+
+            </section>
+
+        </section>
+
+        <section class="technology-panel">
+            <h2>Technologies Used</h2>
+
+            <div class="technology-list">
+                <span>NASM</span>
+                <span>x86 Assembly</span>
+                <span>C</span>
+                <span>GCC</span>
+                <span>Linux</span>
+                <span>BusyBox</span>
+                <span>WebAssembly</span>
+                <span>v86</span>
+            </div>
+        </section>
+
+        <footer>
+            Developed by Thiri Win · Computer Science
+        </footer>
+
+    </main>
+
+    <script src="emulator/libv86.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,25 +1,66 @@
+
 # x86 Assembly Programming
 
-A collection of five programs developed using 32-bit x86 Assembly
-(NASM) and C, exploring low-level programming, memory operations,
-arithmetic, loops, conditional statements and array manipulation.
+An interactive x86 Assembly programming project combining
+low-level programming with a browser-based Linux emulation
+environment.
+
+The project contains five programs developed using 32-bit
+x86 Assembly (NASM) and C, exploring arithmetic, memory
+operations, loops, conditional statements, input validation
+and array manipulation.
 
 ## Project Overview
 
-This project was originally developed as part of the Operating
-Systems module at UWE Bristol.
+Originally developed as part of the Operating Systems
+module at the University of the West of England (UWE Bristol).
 
-The programs demonstrate fundamental assembly programming concepts
-and integration between Assembly and C.
+The project has been extended into an interactive web
+application that allows users to execute compiled Assembly
+programs directly within a web browser using an emulated
+Linux environment.
+
+## Interactive Web Application
+
+The browser-based interface includes:
+
+- Interactive Assembly terminal
+- Five executable Assembly programs
+- User input and command execution
+- Start Emulator button
+- Restart and Clear functionality
+- Emulator status indicator
+- Responsive desktop, tablet and mobile layouts
+
+The application uses v86 and WebAssembly to emulate an
+x86 computer running Linux inside the browser.
+
+No separate application backend is required.
 
 ## Technologies Used
+
+### Systems Programming
 
 - x86 Assembly (32-bit)
 - NASM
 - C
 - GCC
 - GNU Make
+
+### Emulation Environment
+
 - Linux
+- BusyBox
+- WebAssembly
+- v86
+- SeaBIOS
+
+### Web Development
+
+- HTML5
+- CSS3
+- JavaScript
+- Responsive Web Design
 
 ## Project Structure
 
@@ -34,10 +75,30 @@ x86-Assembly-Programming/
 │   ├── task2.asm
 │   ├── task2_array.asm
 │   └── task2_range.asm
+├── scripts/
+│   └── init
+├── licenses/
+│   ├── SHA256SUMS.txt
+│   └── THIRD_PARTY.md
+├── web/
+│   ├── emulator/
+│   │   ├── libv86.js
+│   │   ├── seabios.bin
+│   │   ├── v86.wasm
+│   │   └── vgabios.bin
+│   ├── linux/
+│   │   ├── buildroot-bzimage68.bin
+│   │   └── initramfs.cpio.gz
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
 ├── .gitignore
 ├── Makefile
 └── README.md
 ```
+
+The structure above shows the main source files and local
+runtime assets. Intermediate build files are excluded.
 
 ## Programs
 
@@ -45,11 +106,11 @@ x86-Assembly-Programming/
 
 **Source file:** `src/task1.asm`
 
-Performs integer addition using two predefined values stored
-in memory.
+Performs integer addition using two predefined values
+stored in memory.
 
-The program demonstrates register operations, arithmetic
-instructions and integer output.
+Demonstrates register operations, arithmetic instructions
+and integer output.
 
 **Run:**
 
@@ -91,8 +152,8 @@ The sum of 10 and 20 is: 30
 Accepts a user's name and a repetition count between
 51 and 99.
 
-Demonstrates character input, loops, conditional branching
-and input validation.
+Demonstrates character input, loops, conditional
+branching and input validation.
 
 **Run:**
 
@@ -127,8 +188,8 @@ Error: Number must be between 51 and 99.
 Initialises an array containing integers from 1 to 100
 and calculates the sum of all elements.
 
-Demonstrates array indexing, memory allocation, register
-usage and iterative arithmetic.
+Demonstrates array indexing, memory allocation,
+register usage and iterative arithmetic.
 
 **Run:**
 
@@ -146,8 +207,8 @@ The sum of the array is: 5050
 
 **Source file:** `src/task2_range.asm`
 
-Allows users to select a range of integers between 1 and
-100 and calculates the sum of the selected values.
+Allows users to select a range of integers between
+1 and 100 and calculates the sum of the selected values.
 
 The program validates the input range before performing
 the calculation.
@@ -174,7 +235,57 @@ Enter the end of the range (1-100): 10
 Error: Invalid range. Please enter numbers between 1 and 100 in ascending order.
 ```
 
-## Getting Started
+## Running the Web Application Locally
+
+The emulator runtime files must already be available
+inside the web directory.
+
+From the project root directory, start a local HTTP server:
+
+```bash
+python3 -m http.server 8080 --directory web
+```
+
+Open the following address in a web browser:
+
+```text
+http://localhost:8080
+```
+
+### Using the Interactive Emulator
+
+1. Click Start Emulator.
+2. Wait for the Linux environment to initialise.
+3. Wait until the status changes to Ready.
+4. Select one of the available Assembly programs.
+5. Enter any required input using the command field.
+6. View the program output in the Assembly terminal.
+
+The initial emulator startup may take approximately
+one to two minutes, depending on device performance
+and network speed.
+
+### Terminal Commands
+
+The following commands can also be entered manually
+inside the browser terminal:
+
+```text
+task1
+task1_2
+task2
+task2_array
+task2_range
+```
+
+### Emulator Controls
+
+- Start Emulator: Initialises the Linux environment.
+- Restart: Resets the emulator and reloads the application.
+- Clear: Clears the displayed terminal output.
+- Send: Submits commands or program input.
+
+## Building the Original Assembly Programs
 
 ### Requirements
 
@@ -194,7 +305,7 @@ sudo apt install nasm gcc gcc-multilib make
 
 ### Build the Programs
 
-Open a terminal in the project root directory and run:
+From the project root directory, run:
 
 ```bash
 make
@@ -227,6 +338,10 @@ make clean
 make
 ```
 
+These commands rebuild the native executables.
+They do not automatically regenerate the browser's
+Linux initramfs image.
+
 ## Technical Concepts
 
 - CPU registers and register operations
@@ -239,6 +354,11 @@ make
 - Input validation
 - Assembly and C integration
 - Automated compilation and linking
+- Linux boot environments
+- Serial terminal communication
+- Browser-based CPU emulation
+- WebAssembly integration
+- Responsive web development
 
 ## Learning Outcomes
 
@@ -251,13 +371,43 @@ I also strengthened my understanding of debugging,
 input validation, program control flow and automated
 build processes.
 
+Extending the project into a browser-based application
+allowed me to explore Linux emulation, WebAssembly,
+serial communication and the integration of systems
+programming with modern web technologies.
+
+## Third-Party Components
+
+This project uses third-party software, including:
+
+- v86
+- Linux Kernel 6.8.12
+- BusyBox 1.21.1
+- SeaBIOS
+
+Component information and local file checksums are
+documented in:
+
+- `licenses/THIRD_PARTY.md`
+- `licenses/SHA256SUMS.txt`
+
+Third-party software remains subject to its respective
+licences and copyright notices.
+
+Public redistribution is pending verification of the
+applicable licence and corresponding source requirements.
+
 ## Acknowledgements
 
 Originally developed as part of the Operating Systems
-module at the University of the West of England (UWE Bristol).
+module at the University of the West of England
+(UWE Bristol).
 
 The project uses Assembly I/O support routines provided
 as part of the module's learning materials.
+
+The browser-based environment uses existing open-source
+emulation and Linux technologies.
 
 ## Author
 
@@ -267,3 +417,4 @@ Computer Science Student | UWE Bristol
 
 - Portfolio: https://portfolio.thiri.net
 - GitHub: https://github.com/ThiriWin-hub
+- Email: thiriwin.work@gmail.com

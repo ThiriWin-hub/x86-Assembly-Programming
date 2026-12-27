@@ -1,0 +1,264 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #f7f5fc;
+    --surface: #ffffff;
+    --primary: #7959b5;
+    --primary-light: #eee8fa;
+    --text: #30283d;
+    --muted: #746c80;
+    --border: #e4deed;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.container {
+    width: 92%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 45px 0 20px;
+}
+
+/* Project header */
+
+.project-header {
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.project-header h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 10px 0;
+    line-height: 1.2;
+}
+
+.project-header p {
+    margin: 8px 0;
+    color: var(--muted);
+}
+
+.subtitle {
+    font-size: 14px;
+}
+
+/* Workspace */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.program-panel,
+.terminal-panel,
+.technology-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+/* Program selection */
+
+.program-button {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.program-button:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.program-button strong {
+    font-size: 15px;
+}
+
+.program-button span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Terminal */
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.terminal-header h2 {
+    margin: 0;
+}
+
+#status {
+    font-size: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.terminal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.terminal-controls button,
+#send-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+#restart-button,
+#clear-button {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+#terminal {
+    display: block;
+    width: 100%;
+    height: 440px;
+    padding: 20px;
+    resize: vertical;
+    background: #f5f3f9;
+    color: #30283d;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#command-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#command-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline-color: var(--primary);
+    color: var(--text);
+}
+
+.terminal-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* Technologies */
+
+.technology-panel {
+    margin-top: 24px;
+}
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.technology-list span {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .workspace {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .program-panel,
+    .terminal-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding-top: 25px;
+    }
+
+    #terminal {
+        height: 380px;
+        font-size: 12px;
+        padding: 12px;
+    }
+}

@@ -1,0 +1,46 @@
+#!/bin/sh
+
+export PATH=/bin:/programs
+export HOME=/
+export TERM=linux
+
+# Mount virtual filesystems
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+
+# Connect input and output to the serial terminal
+exec </dev/ttyS0 >/dev/ttyS0 2>&1
+
+# Install BusyBox commands
+/bin/busybox --install -s /bin
+
+echo ""
+echo "=========================================="
+echo "       x86 Assembly Programming"
+echo "              Thiri Win"
+echo "=========================================="
+echo ""
+echo "Operating Systems - Worksheet 1"
+echo "UWE Bristol"
+echo ""
+echo "Available programs:"
+echo ""
+echo "  task1       - Basic arithmetic"
+echo "  task1_2     - Addition of two integers"
+echo "  task2       - Repeated welcome message"
+echo "  task2_array - Array summation"
+echo "  task2_range - Range summation"
+echo ""
+echo "Type a program name to execute it."
+echo "=========================================="
+echo ""
+
+cd /programs
+
+export PS1='assembly:~$ '
+
+while true
+do
+    /bin/sh -i
+done
